@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'dart:math';
-import 'login_screen.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     // Common input border style
@@ -12,6 +16,11 @@ class LoginScreen extends StatelessWidget {
       borderRadius: BorderRadius.circular(30),
       borderSide: const BorderSide(width: 2.0, color: Colors.white70),
     );
+
+    final TextEditingController controller1=TextEditingController();
+    final TextEditingController controller2=TextEditingController();
+    String email = '';
+    String password = '';
 
     return Scaffold(
       body: Container(
@@ -54,6 +63,7 @@ class LoginScreen extends StatelessWidget {
 
                   // Email Field
                   TextField(
+                    controller: controller1,
                     decoration: InputDecoration(
                       filled: true,
                       fillColor: const Color(0xFF2C2C8A),
@@ -73,6 +83,7 @@ class LoginScreen extends StatelessWidget {
 
                   // Password Field
                   TextField(
+                    controller: controller2,
                     obscureText: true,
                     decoration: InputDecoration(
                       filled: true,
@@ -92,13 +103,20 @@ class LoginScreen extends StatelessWidget {
 
                   // Login Button
                   ElevatedButton(
-                    onPressed: () {
+                    onPressed: (){                    
+                      setState((){
+                        email = controller1.text;
+                        password = controller2.text;
+                      });
+                      email !='' && password !=''?
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => const DashboardsScreen(), // <-- Replace with your real dashboard screen
                         ),
-                      );
+                      ):
+                      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('email and password'),))
+                      ;
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.deepPurple,
@@ -135,8 +153,7 @@ class LoginScreen extends StatelessWidget {
     );
   }
 }
-
-class DashboardsScreen extends StatelessWidget {
+  class DashboardsScreen extends StatelessWidget { 
   const DashboardsScreen({super.key});
 
   @override
@@ -144,9 +161,8 @@ class DashboardsScreen extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-          // Background Gradient
           Container(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
@@ -158,44 +174,25 @@ class DashboardsScreen extends StatelessWidget {
               ),
             ),
           ),
-
-          // Main content
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const SizedBox(height: 44),
-
-                // Header Row
+                SizedBox(height: 44),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const LoginScreen(),
-                          ),
-                        );
-                      },
-                      child: const Icon(
-                        Icons.arrow_back,
-                        color: Colors.white,
-                        size: 30,
-                      ),
-                    ),
-                    const CircleAvatar(
+                     CircleAvatar(
                       radius: 25,
-                      foregroundImage: AssetImage('assets/image/image.png'),
+                      foregroundImage: AssetImage(
+                        'assets/image/image/png',
+                      ),
                     ),
                   ],
                 ),
-
-                const SizedBox(height: 9),
-
-                const Text(
+                SizedBox(height: 9),
+                Text(
                   'My Cards',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
@@ -203,16 +200,13 @@ class DashboardsScreen extends StatelessWidget {
                     color: Colors.white,
                   ),
                 ),
-
-                const SizedBox(height: 20),
-
-                // Card Widget
+                SizedBox(height: 20),
                 Center(
                   child: Container(
                     height: 223,
                     width: 317,
                     decoration: BoxDecoration(
-                      gradient: const LinearGradient(
+                      gradient: LinearGradient(
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                         colors: [
@@ -227,8 +221,8 @@ class DashboardsScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const SizedBox(height: 25),
-                          const Text(
+                          SizedBox(height: 25),
+                          Text(
                             'SuperBank',
                             style: TextStyle(
                               fontSize: 14,
@@ -242,7 +236,7 @@ class DashboardsScreen extends StatelessWidget {
                             children: [
                               Transform.rotate(
                                 angle: 90 * pi / 180,
-                                child: const Icon(
+                                child: Icon(
                                   Icons.wifi_outlined,
                                   color: Colors.white54,
                                   size: 35,
@@ -250,8 +244,8 @@ class DashboardsScreen extends StatelessWidget {
                               ),
                             ],
                           ),
-                          const SizedBox(height: 58),
-                          const Text(
+                          SizedBox(height: 58.01),
+                          Text(
                             '0987 6543 2100 0000',
                             style: TextStyle(
                               color: Colors.white,
@@ -260,11 +254,11 @@ class DashboardsScreen extends StatelessWidget {
                               fontSize: 18,
                             ),
                           ),
-                          const SizedBox(height: 16),
+                          SizedBox(height: 16),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              const Text(
+                              Text(
                                 '11/16',
                                 style: TextStyle(
                                   color: Colors.white,
@@ -273,7 +267,7 @@ class DashboardsScreen extends StatelessWidget {
                                 ),
                               ),
                               Image.asset(
-                                'assets/image/mastercard.png',
+                                'assets/images/logos_mastercard.png',
                                 width: 33,
                                 height: 26,
                                 fit: BoxFit.cover,
@@ -285,17 +279,14 @@ class DashboardsScreen extends StatelessWidget {
                     ),
                   ),
                 ),
-
-                const SizedBox(height: 25),
-
-                // Balance + Actions
+                SizedBox(height: 25),
                 Row(
                   children: [
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
+                        children: [
                           Text(
                             'Balance',
                             style: TextStyle(
@@ -318,16 +309,16 @@ class DashboardsScreen extends StatelessWidget {
                         ],
                       ),
                     ),
-                    const Spacer(),
-                    const IconMint(
+                    Spacer(),
+                    IconMint(
                       theIcon: Icon(
                         Icons.history_outlined,
                         size: 20.5,
                         color: Colors.white,
                       ),
                     ),
-                    const SizedBox(width: 10),
-                    const IconMint(
+                    SizedBox(width: 10),
+                    IconMint(
                       theIcon: Icon(
                         Icons.transfer_within_a_station,
                         size: 20.5,
@@ -336,90 +327,95 @@ class DashboardsScreen extends StatelessWidget {
                     ),
                   ],
                 ),
+                SizedBox(height: 27),
               ],
             ),
           ),
-
-          // Bottom Sheet Section
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Container(
-              height: 435,
-              width: MediaQuery.of(context).size.width,
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(25)),
-                color: Color.fromRGBO(4, 2, 104, 1),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.only(left: 23, right: 30),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(height: 24),
-                    Center(
-                      child: Container(
-                        height: 3,
-                        width: 85,
-                        decoration: const BoxDecoration(color: Colors.white),
+          Column(
+            children: [
+              SizedBox(height: 477),
+              Center(
+                child: Flexible(
+                  child: Container(
+                    height: 435,
+                    width: MediaQuery.of(context).size.width,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(25),
+                      ),
+                      color: Color.fromRGBO(4, 2, 104, 1),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 23, right: 30),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(height: 23.95),
+                          Center(
+                            child: Container(
+                              height: 3,
+                              width: 85.93,
+                              decoration: BoxDecoration(color: Colors.white),
+                            ),
+                          ),
+                          SizedBox(height: 18.05),
+                          Text(
+                            'Today',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontFamily: 'Montserrat',
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                            ),
+                          ),
+                          SizedBox(height: 34),
+                          TiledMan(
+                            newIcon: Icons.transfer_within_a_station_outlined,
+                            amount: '153.00',
+                            colorMain: [
+                              Color.fromRGBO(247, 158, 27, 1),
+                              Color.fromRGBO(255, 95, 0, 1),
+                            ],
+                            receipient: 'Julian',
+                            titleScript: 'Direct Transfer',
+                          ),
+                          SizedBox(height: 21),
+                          TiledMan(
+                            newIcon: Icons.movie_creation_outlined,
+                            colorMain: [
+                              Color.fromRGBO(82, 79, 210, 1),
+                              Color.fromRGBO(20, 16, 180, 1),
+                            ],
+                            receipient: 'Online',
+                            titleScript: 'Netflix',
+                            amount: '-55.00',
+                          ),
+                          SizedBox(height: 21),
+                          TiledMan(
+                            newIcon: Icons.shopping_bag_outlined,
+                            colorMain: [
+                              Color.fromRGBO(207, 42, 221, 1),
+                              Color.fromRGBO(151, 13, 217, 1),
+                            ],
+                            receipient: 'Online',
+                            titleScript: 'Zara Shopping',
+                            amount: '-327.00',
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 18),
-                    const Text(
-                      'Today',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontFamily: 'Montserrat',
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const SizedBox(height: 34),
-
-                    // Transactions
-                    const TiledMan(
-                      newIcon: Icons.transfer_within_a_station_outlined,
-                      amount: '153.00',
-                      colorMain: [
-                        Color.fromRGBO(247, 158, 27, 1),
-                        Color.fromRGBO(255, 95, 0, 1),
-                      ],
-                      receipient: 'Julian',
-                      titleScript: 'Direct Transfer',
-                    ),
-                    const SizedBox(height: 21),
-                    const TiledMan(
-                      newIcon: Icons.movie_creation_outlined,
-                      colorMain: [
-                        Color.fromRGBO(82, 79, 210, 1),
-                        Color.fromRGBO(20, 16, 180, 1),
-                      ],
-                      receipient: 'Online',
-                      titleScript: 'Netflix',
-                      amount: '-55.00',
-                    ),
-                    const SizedBox(height: 21),
-                    const TiledMan(
-                      newIcon: Icons.shopping_bag_outlined,
-                      colorMain: [
-                        Color.fromRGBO(207, 42, 221, 1),
-                        Color.fromRGBO(151, 13, 217, 1),
-                      ],
-                      receipient: 'Online',
-                      titleScript: 'Zara Shopping',
-                      amount: '-327.00',
-                    ),
-                  ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
         ],
       ),
     );
   }
 }
+  
 
-// Transaction Tile Widget
 class TiledMan extends StatelessWidget {
   final List<Color> colorMain;
   final String titleScript;
@@ -431,7 +427,7 @@ class TiledMan extends StatelessWidget {
     required this.colorMain,
     required this.receipient,
     required this.titleScript,
-    this.amount = '',
+    required this.amount,
     required this.newIcon,
   });
 
@@ -440,14 +436,15 @@ class TiledMan extends StatelessWidget {
     return Row(
       children: [
         MiniWidget(colorMan: colorMain, theIcon: newIcon),
-        const SizedBox(width: 14),
+        SizedBox(width: 14),
         Column(
+          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               titleScript,
-              style: const TextStyle(
-                fontFamily: 'Montserrat',
+              style: TextStyle(
+                fontFamily: 'Montessera',
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
                 color: Colors.white,
@@ -455,8 +452,8 @@ class TiledMan extends StatelessWidget {
             ),
             Text(
               receipient,
-              style: const TextStyle(
-                fontFamily: 'Montserrat',
+              style: TextStyle(
+                fontFamily: 'Montessera',
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
                 color: Colors.white,
@@ -464,11 +461,11 @@ class TiledMan extends StatelessWidget {
             ),
           ],
         ),
-        const Spacer(),
+        Spacer(),
         Text(
-          amount.startsWith('-') ? amount : '+\$$amount',
-          style: const TextStyle(
-            fontFamily: 'Montserrat',
+          '-\$$amount',
+          style: TextStyle(
+            fontFamily: 'Montessera',
             fontSize: 14,
             fontWeight: FontWeight.w600,
             color: Colors.white,
@@ -479,7 +476,6 @@ class TiledMan extends StatelessWidget {
   }
 }
 
-// Icon background gradient circle
 class MiniWidget extends StatelessWidget {
   final List<Color> colorMan;
   final IconData theIcon;
@@ -503,7 +499,6 @@ class MiniWidget extends StatelessWidget {
   }
 }
 
-// Reusable Icon Box
 class IconMint extends StatelessWidget {
   final Icon theIcon;
   const IconMint({super.key, required this.theIcon});
@@ -514,13 +509,12 @@ class IconMint extends StatelessWidget {
       width: 42,
       height: 42,
       decoration: BoxDecoration(
-        border: Border.all(width: 1, color: Color.fromRGBO(82, 79, 210, 1)),
+        border: BoxBorder.all(width: 1, color: Color.fromRGBO(82, 79, 210, 1)),
         borderRadius: BorderRadius.circular(10),
-        color: const Color.fromRGBO(4, 2, 104, 1),
+        color: Color.fromRGBO(4, 2, 104, 1),
       ),
       child: theIcon,
     );
   }
 }
-
 

@@ -35,7 +35,7 @@ import 'dart:math';
                     GestureDetector(
                       onTap: () => Navigator.of(context).pop(
                         MaterialPageRoute(
-                          settings: RouteSettings(name: 'Login'),
+                          settings: RouteSettings(),
                           builder: (context) => LoginScreen(),
                         ),
                       ),
