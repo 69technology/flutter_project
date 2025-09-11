@@ -1,8 +1,7 @@
-import 'login_screen.dart';
-import 'package:flutter/material.dart';
+import'package:flutter/material.dart';
 import 'dart:math';
-
-  class DashboardsScreen extends StatelessWidget { 
+import 'login_screen.dart';
+class DashboardsScreen extends StatelessWidget { 
   const DashboardsScreen({super.key});
 
   @override
@@ -35,14 +34,9 @@ import 'dart:math';
                     GestureDetector(
                       onTap: () => Navigator.of(context).pop(
                         MaterialPageRoute(
-                          settings: RouteSettings(),
+                          settings: RouteSettings(name: 'Login'),
                           builder: (context) => LoginScreen(),
                         ),
-                      ),
-                      child: Icon(
-                        Icons.arrow_back,
-                        color: Colors.white,
-                        size: 30,
                       ),
                     ),
 

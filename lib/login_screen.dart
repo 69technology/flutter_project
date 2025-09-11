@@ -153,6 +153,8 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
+
+
   class DashboardsScreen extends StatelessWidget { 
   const DashboardsScreen({super.key});
 
@@ -183,7 +185,16 @@ class _LoginScreenState extends State<LoginScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                     CircleAvatar(
+                    GestureDetector(
+                      onTap: () => Navigator.of(context).pop(
+                        MaterialPageRoute(
+                          settings: RouteSettings(name: 'Login'),
+                          builder: (context) => LoginScreen(),
+                        ),
+                      ),
+                    ),
+
+                    CircleAvatar(
                       radius: 25,
                       foregroundImage: AssetImage(
                         'assets/image/image/png',
@@ -414,7 +425,6 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
-  
 
 class TiledMan extends StatelessWidget {
   final List<Color> colorMain;
@@ -517,4 +527,3 @@ class IconMint extends StatelessWidget {
     );
   }
 }
-
